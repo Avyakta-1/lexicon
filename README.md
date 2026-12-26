@@ -14,7 +14,7 @@ Built with Swift 6, SwiftUI, and SQLite/FTS5 — zero ads, zero tracking, zero a
 [![Release](https://img.shields.io/github/v/release/Avyakta-1/lexicon-ios?style=flat-square&color=2C4A6E)](https://github.com/Avyakta-1/lexicon-ios/releases/latest)
 [![CI](https://img.shields.io/github/actions/workflow/status/Avyakta-1/lexicon-ios/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/Avyakta-1/lexicon-ios/actions)
 
-[Download Database](https://github.com/Avyakta-1/lexicon-ios/releases/latest) · [Architecture](ARCHITECTURE.md) · [Attributions](ATTRIBUTIONS.md) · [Contributing](CONTRIBUTING.md) · [Report a Bug](https://github.com/Avyakta-1/lexicon-ios/issues/new?template=bug_report.yml)
+[Download Android APK](https://github.com/Avyakta-1/lexicon-ios/releases/download/v1.0.0/Lexicon-v1.0.0-android.apk) · [Download Database](https://github.com/Avyakta-1/lexicon-ios/releases/latest) · [Android Port](android/README.md) · [Architecture](ARCHITECTURE.md) · [Attributions](ATTRIBUTIONS.md) · [Contributing](CONTRIBUTING.md) · [Report a Bug](https://github.com/Avyakta-1/lexicon-ios/issues/new?template=bug_report.yml)
 
 </div>
 
