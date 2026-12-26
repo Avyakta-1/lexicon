@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Warm brass bookmark ribbon -->
+    <path
+        android:fillColor="#D1AB6E"
+        android:pathData="M71,14h7v22l-3.5,-3.5l-3.5,3.5z" />
+    <!-- Editorial serif L monogram -->
+    <path
+        android:fillColor="#F7F2E8"
+        android:pathData="M37,33h11v2.2h-2.5v34h16.5c2.2,0 3.7,-1.1 4.6,-3.8l1.6,-4.4h2.2l-0.8,10.5H37v-2.2h2.5v-34H37z" />
+    <!-- Gold period mark -->
+    <path
+        android:fillColor="#D6AD6E"
+        android:pathData="M74,66.2a3.3,3.3 0 1,0 0,6.6a3.3,3.3 0 1,0 0,-6.6z" />
+    <!-- Gold baseline rule -->
+    <path
+        android:fillColor="#8CD1AB6E"
+        android:pathData="M35,79h40v1.1h-40z" />
+</vector>

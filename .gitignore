@@ -34,3 +34,14 @@ __pycache__/
 skills-lock.json
 .vscode/
 .swiftpm/
+
+# Android build & large binary assets
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/src/main/assets/lexicon.sqlite.gz
+*.apk
+*.aab
+*.jks
+*.keystore
