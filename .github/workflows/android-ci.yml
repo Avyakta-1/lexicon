@@ -38,12 +38,12 @@ jobs:
           "$SDKMGR" "platform-tools" "platforms;android-37.0" "build-tools;36.1.0"
           echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
 
-      - name: Download lexicon.sqlite.gz from release v1.0.0
+      - name: Download dictionary database as lexicon.sqlite.bin
         run: |
           mkdir -p android/app/src/main/assets
           curl -fsSL "https://github.com/${{ github.repository }}/releases/download/v1.0.0/lexicon.sqlite.gz" \
-            -o android/app/src/main/assets/lexicon.sqlite.gz
-          ls -lh android/app/src/main/assets/lexicon.sqlite.gz
+            -o android/app/src/main/assets/lexicon.sqlite.bin
+          ls -lh android/app/src/main/assets/lexicon.sqlite.bin
 
       - name: Verify zero INTERNET permission in AndroidManifest
         run: |
@@ -62,6 +62,17 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon testDebugUnitTest assembleDebug --stacktrace
           cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Lexicon-v1.0.0-android.apk
+
+      - name: Verify dictionary asset is packaged inside APK
+        run: |
+          APK="android/app/build/outputs/apk/debug/Lexicon-v1.0.0-android.apk"
+          echo "=== APK assets ==="
+          unzip -l "$APK" | grep "assets/"
+          if ! unzip -l "$APK" | grep -q "assets/lexicon.sqlite.bin"; then
+            echo "::error::assets/lexicon.sqlite.bin is missing from the built APK!"
+            exit 1
+          fi
+          echo "OK: assets/lexicon.sqlite.bin verified inside APK."
 
       - name: Upload debug APK artifact
         uses: actions/upload-artifact@v4

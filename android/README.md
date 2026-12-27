@@ -25,8 +25,9 @@ Native **Kotlin + Jetpack Compose + Material 3** port of **Lexicon**, sharing th
 
 1. Place `lexicon.sqlite.gz` (~29 MB, from GitHub Releases or `DataPipeline/`) at:
    ```text
-   android/app/src/main/assets/lexicon.sqlite.gz
+   android/app/src/main/assets/lexicon.sqlite.bin
    ```
+   *(Renamed to `.bin` so Android's `aapt2` does not strip the `.gz` extension during packaging.)*
    On first launch, Lexicon extracts it atomically into internal app storage (`filesDir/lexicon.sqlite`).
 2. Build debug APK & run unit tests:
    ```bash

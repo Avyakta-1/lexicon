@@ -26,7 +26,7 @@ android {
     targetCompatibility = JavaVersion.VERSION_17
   }
   androidResources {
-    noCompress += "gz"
+    noCompress += listOf("bin", "gz")
   }
   buildFeatures {
     compose = true
