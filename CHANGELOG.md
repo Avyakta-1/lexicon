@@ -4,10 +4,10 @@ All notable changes to **Lexicon** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.0] — 2026-12-24
+## [1.0.0] — 2026-12-27
 
-### Added
-- Native **Swift 6 / SwiftUI** iOS application (iOS 18.0+) with zero third-party Swift dependencies.
+### Added — iOS (Swift 6 / SwiftUI)
+- Native **Swift 6 / SwiftUI** iOS application (`iOS 18.0+`) with zero third-party Swift dependencies.
 - Bundled offline SQLite + FTS5 dictionary database (`lexicon.sqlite`) containing:
   - **128,063** English headwords and **185,181** senses (Open English WordNet 2026, CC BY 4.0)
   - **40,077** US IPA and **11,752** UK IPA transcriptions (MIT `cmudict-ipa` + OEWN 2026; GPL data excluded)
@@ -19,10 +19,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - 4 distinct offline learning modes: **Flashcards** (SM-2), **Active Recall** (typed input with masked examples and progressive hints), **Word → Meaning**, and **Meaning → Word**.
 - On-device pronunciation via `AVSpeechSynthesizer` with automatic **Neural → Enhanced → Compact** voice ranking (novelty and robotic legacy Eloquence voices filtered out), voice picker, speaking speed presets, and preview control.
 - Light/Dark Mode, toggleable New York serif headwords, Dynamic Type, VoiceOver accessibility, haptics, bespoke app icon, and `PrivacyInfo.xcprivacy`.
-- Reproducible ETL pipeline (`DataPipeline/download_sources.sh`, `DataPipeline/build_lexicon_db.py`) and 11 XCTest unit tests.
+
+### Added — Android (Kotlin / Jetpack Compose)
+- Full native **Android 8.0+** (`minSdk = 26`, `targetSdk = 37`) port sharing the exact same `lexicon.sqlite` dataset.
+- **Zero `android.permission.INTERNET` permission** — 100% OS-enforced offline privacy.
+- Runtime FTS5/trigram capability probe with automatic indexed `LIKE` fallback for older OEM SQLite builds.
+- On-device `TextToSpeech` prioritizing high-quality non-network voices, with accent and speed controls.
+- Full 5-tab parity (`Home`, `Search`, `Favourites`, `Learn`, `Settings`), including all 4 distinct learning modes, custom collections, notes, and CSV/JSON/Plain Text export.
+- **iOS 26-inspired UI:** floating translucent Liquid Glass bottom tab bar, true OLED `#000000` Dark Mode, `#F2F2F7` Light grouped cards, `IosSegmentedControl` pickers, `0.5.dp` hairline dividers, floating glass `Offline` badge, and transparent edge-to-edge system bars.
+- Adaptive vector app icon, bundled open-source license notices, and JVM unit tests (`LexiconUnitTest.kt`).
+- Automated **Android CI** (`.github/workflows/android-ci.yml`) that verifies zero `INTERNET` permission, runs unit tests, asserts `assets/lexicon.sqlite.bin` is packaged inside the APK via `unzip -l`, and publishes `Lexicon-v1.0.0-android.apk` (~47 MB) directly to Release `v1.0.0`.
 
 ### Fixed
-- Fixed `HomeView` Explore Vocabulary topic card navigation by migrating `NavigationStack` path from `[Int]` to `NavigationPath`, and corrected OEWN topic names (`object`, `emotion`, `perception`, `creation`, `temporal`).
-- Removed duplicate/overlapping Practice Modes by replacing the shared flip-card/quiz modes with a dedicated `ActiveRecallSessionView` and removing redundant `mixedQuiz`.
-- Removed double-pill styling on the iOS toolbar `Offline` badge and prevented truncation on Explore topic cards on compact iPhones.
-- Fixed robotic pronunciation caused by selecting the first alphabetical `AVSpeechSynthesisVoice`.
+- **iOS:** Fixed `HomeView` Explore Vocabulary topic card navigation (`[Int]` → `NavigationPath`), corrected OEWN topic names (`object`, `emotion`, `perception`, `creation`, `temporal`), removed duplicate Practice Modes, refined toolbar `Offline` badge styling, and fixed robotic voice selection in `SpeechService`.
+- **Android:** Stored the bundled database asset as `lexicon.sqlite.bin` (with GZIP magic-byte detection and fallback lookup) to prevent Android `aapt2` from stripping `.gz` extensions during packaging.

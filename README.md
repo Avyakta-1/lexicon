@@ -73,7 +73,7 @@ Most dictionary apps wrap web views, track every search, or lock core features b
   - **iOS:** On-device `AVSpeechSynthesizer` with automatic **Neural → Enhanced → Compact** voice ranking (novelty and robotic legacy Eloquence voices excluded), voice picker, speed control, and preview.
   - **Android:** On-device `TextToSpeech` prioritizing non-network high-quality voices, with accent and speed controls.
 - **Word Discovery** — Deterministic offline **Word of the Day**, **Random Word**, and 6 curated **Explore Vocabulary** categories.
-- **Accessibility & Design** — Light/Dark Mode, Dynamic Type / scalable fonts, VoiceOver / TalkBack labels, haptic feedback, and a clean 5-tab native layout (`Home`, `Search`, `Favourites`, `Learn`, `Settings`).
+- **Accessibility & Design** — Light/Dark Mode (true OLED `#000000` dark mode), iOS 26-inspired floating Liquid Glass bottom tab bar and segmented controls on **both** iOS and Android, Dynamic Type / scalable fonts, VoiceOver / TalkBack labels, haptic feedback, and a clean 5-tab native layout (`Home`, `Search`, `Favourites`, `Learn`, `Settings`).
 
 ---
 
@@ -92,7 +92,7 @@ Works on every iPhone supporting **iOS 18 or later** (~85 MB app size):
 - **iPhone SE:** 2nd generation (2020), 3rd generation (2022)
 
 ### Android (Android 8.0+ / API 26+)
-Works on phones running **Android 8.0 Oreo or newer** (~47 MB APK download; extracts `lexicon.sqlite` once on first launch in ~1 second).
+Works on phones running **Android 8.0 Oreo or newer** (~47 MB APK download; extracts `lexicon.sqlite` once on first launch in ~1 second). Features the same floating Liquid Glass tab bar, true OLED Dark Mode, and segmented controls as the iOS version.
 
 ---
 
