@@ -18,7 +18,7 @@ import java.util.zip.GZIPInputStream
  * handles both compressed and uncompressed assets gracefully.
  */
 object DatabaseInstaller {
-    private val CANDIDATE_ASSETS = listOf("lexicon.sqlite.bin", "lexicon.sqlite.gz", "lexicon.sqlite")
+    private val CANDIDATE_ASSETS = listOf("lexicon.sqlite", "lexicon.sqlite.bin", "lexicon.sqlite.gz")
     private const val DB_NAME = "lexicon.sqlite"
     private const val VERSION_FILE = "lexicon.version"
     private const val SCHEMA_VERSION = "1"

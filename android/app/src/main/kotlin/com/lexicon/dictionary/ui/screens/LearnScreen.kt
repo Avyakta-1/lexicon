@@ -1,5 +1,6 @@
 package com.lexicon.dictionary.ui.screens
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -54,6 +55,7 @@ fun LearnScreen(
     }
 
     activeMode?.let { mode ->
+        BackHandler { activeMode = null }
         when (mode) {
             StudyMode.FLASHCARDS -> FlashcardSessionScreen(
                 words = sessionWords,

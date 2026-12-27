@@ -1,5 +1,6 @@
 package com.lexicon.dictionary.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
@@ -54,6 +55,7 @@ fun LexiconApp(
     val palette = LocalIosPalette.current
     val settings by settingsStore.state.collectAsState()
     var selectedTab by remember { mutableStateOf(AppTab.HOME) }
+    var tabHistory by remember { mutableStateOf<List<AppTab>>(emptyList()) }
     var backStack by remember { mutableStateOf<List<AppDestination>>(emptyList()) }
 
     fun push(dest: AppDestination) {
@@ -62,6 +64,30 @@ fun LexiconApp(
 
     fun pop() {
         if (backStack.isNotEmpty()) backStack = backStack.dropLast(1)
+    }
+
+    fun selectTab(tab: AppTab) {
+        if (tab == selectedTab) return
+        if (tab == AppTab.HOME) {
+            tabHistory = emptyList()
+        } else {
+            tabHistory = (tabHistory.filterNot { it == selectedTab } + selectedTab).takeLast(4)
+        }
+        selectedTab = tab
+    }
+
+    // Intercept Android Back button / predictive back gesture so it navigates within the app
+    BackHandler(enabled = backStack.isNotEmpty()) {
+        pop()
+    }
+    BackHandler(enabled = backStack.isEmpty() && (tabHistory.isNotEmpty() || selectedTab != AppTab.HOME)) {
+        if (tabHistory.isNotEmpty()) {
+            val previous = tabHistory.last()
+            tabHistory = tabHistory.dropLast(1)
+            selectedTab = previous
+        } else {
+            selectedTab = AppTab.HOME
+        }
     }
 
     val currentOverlay = backStack.lastOrNull()
@@ -114,8 +140,8 @@ fun LexiconApp(
                     settings = settings,
                     onOpenWord = { id -> push(AppDestination.Word(id)) },
                     onOpenTopic = { topic -> push(AppDestination.Topic(topic)) },
-                    onJumpToSearch = { selectedTab = AppTab.SEARCH },
-                    onJumpToLearn = { selectedTab = AppTab.LEARN }
+                    onJumpToSearch = { selectTab(AppTab.SEARCH) },
+                    onJumpToLearn = { selectTab(AppTab.LEARN) }
                 )
                 AppTab.SEARCH -> SearchScreen(
                     database = database,
@@ -149,7 +175,7 @@ fun LexiconApp(
         IosFloatingTabBar(
             selectedTab = selectedTab,
             hapticsEnabled = settings.hapticsEnabled,
-            onSelect = { selectedTab = it },
+            onSelect = ::selectTab,
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .navigationBarsPadding()
