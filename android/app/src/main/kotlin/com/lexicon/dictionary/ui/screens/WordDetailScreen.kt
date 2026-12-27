@@ -66,11 +66,16 @@ fun WordDetailScreen(
     val isSaved = entry?.let { e -> savedWords.any { it.id == e.id } } ?: false
     val savedRecord = entry?.let { e -> savedWords.firstOrNull { it.id == e.id } }
 
+    val palette = LocalIosPalette.current
     Scaffold(
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = palette.background,
         topBar = {
             TopAppBar(
                 title = {},
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = palette.background,
+                    scrolledContainerColor = palette.background
+                ),
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back")

@@ -56,7 +56,7 @@ fun FavouritesScreen(
     }
 
     Column(
-        modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 12.dp),
+        modifier = Modifier.fillMaxSize().padding(start = 16.dp, end = 16.dp, top = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Row(
@@ -79,15 +79,12 @@ fun FavouritesScreen(
             }
         }
 
-        SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-            FavSegment.entries.forEachIndexed { idx, item ->
-                SegmentedButton(
-                    selected = segment == item,
-                    onClick = { segment = item },
-                    shape = SegmentedButtonDefaults.itemShape(idx, FavSegment.entries.size)
-                ) { Text(item.label) }
-            }
-        }
+        IosSegmentedControl(
+            items = FavSegment.entries,
+            selected = segment,
+            label = { it.label },
+            onSelect = { segment = it }
+        )
 
         when (segment) {
             FavSegment.SAVED -> {
@@ -105,7 +102,10 @@ fun FavouritesScreen(
                 if (savedWords.isEmpty()) {
                     EmptyMessage(Icons.Rounded.BookmarkBorder, "No Saved Words", "Tap the bookmark icon on any entry to build your offline vocabulary.")
                 } else {
-                    LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    LazyColumn(
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                        contentPadding = PaddingValues(bottom = FloatingTabBarBottomPadding)
+                    ) {
                         item {
                             LexiconCard {
                                 filtered.forEachIndexed { idx, saved ->
@@ -151,7 +151,10 @@ fun FavouritesScreen(
                         Button(onClick = { showCreateDialog = true }) { Text("New Collection") }
                     }
                 } else {
-                    LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    LazyColumn(
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                        contentPadding = PaddingValues(bottom = FloatingTabBarBottomPadding)
+                    ) {
                         item {
                             LexiconCard {
                                 collections.forEachIndexed { idx, col ->
@@ -189,7 +192,10 @@ fun FavouritesScreen(
                 if (viewedHistory.isEmpty() && searchHistory.isEmpty()) {
                     EmptyMessage(Icons.Rounded.History, "No History Yet", "Looked-up words and searches stay strictly on-device.")
                 } else {
-                    LazyColumn(verticalArrangement = Arrangement.spacedBy(18.dp)) {
+                    LazyColumn(
+                        verticalArrangement = Arrangement.spacedBy(18.dp),
+                        contentPadding = PaddingValues(bottom = FloatingTabBarBottomPadding)
+                    ) {
                         if (viewedHistory.isNotEmpty()) {
                             item {
                                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -314,11 +320,12 @@ fun ExportVocabularyDialog(vocabulary: UserVocabularyStore, onDismiss: () -> Uni
         title = { Text("Export Vocabulary") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    VocabularyExportFormat.entries.forEach { item ->
-                        FilterChip(selected = format == item, onClick = { format = item }, label = { Text(item.label) })
-                    }
-                }
+                IosSegmentedControl(
+                    items = VocabularyExportFormat.entries,
+                    selected = format,
+                    label = { it.label },
+                    onSelect = { format = it }
+                )
                 Surface(
                     shape = RoundedCornerShape(10.dp),
                     color = MaterialTheme.colorScheme.surfaceVariant,

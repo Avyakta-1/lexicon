@@ -40,7 +40,7 @@ fun SettingsScreen(
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 16.dp),
+        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = FloatingTabBarBottomPadding),
         verticalArrangement = Arrangement.spacedBy(20.dp)
     ) {
         item {
@@ -54,15 +54,12 @@ fun SettingsScreen(
                 LexiconCard {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text("Theme", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            AppAppearance.entries.forEach { item ->
-                                FilterChip(
-                                    selected = settings.appearance == item,
-                                    onClick = { settingsStore.setAppearance(item) },
-                                    label = { Text(item.label) }
-                                )
-                            }
-                        }
+                        IosSegmentedControl(
+                            items = AppAppearance.entries,
+                            selected = settings.appearance,
+                            label = { it.label },
+                            onSelect = { settingsStore.setAppearance(it) }
+                        )
                     }
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
                     SwitchRow("Serif Headwords", settings.useSerifHeadwords) { settingsStore.setUseSerifHeadwords(it) }
@@ -79,25 +76,19 @@ fun SettingsScreen(
                 LexiconCard {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text("Preferred Accent", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            PronunciationAccent.entries.forEach { accent ->
-                                FilterChip(
-                                    selected = settings.accent == accent,
-                                    onClick = { settingsStore.setAccent(accent) },
-                                    label = { Text(accent.raw) }
-                                )
-                            }
-                        }
+                        IosSegmentedControl(
+                            items = PronunciationAccent.entries,
+                            selected = settings.accent,
+                            label = { it.raw },
+                            onSelect = { settingsStore.setAccent(it) }
+                        )
                         Text("Speaking Speed", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            SpeechRatePreset.entries.forEach { preset ->
-                                FilterChip(
-                                    selected = settings.speechRatePreset == preset,
-                                    onClick = { settingsStore.setSpeechRatePreset(preset) },
-                                    label = { Text(preset.label) }
-                                )
-                            }
-                        }
+                        IosSegmentedControl(
+                            items = SpeechRatePreset.entries,
+                            selected = settings.speechRatePreset,
+                            label = { it.label },
+                            onSelect = { settingsStore.setSpeechRatePreset(it) }
+                        )
                     }
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
                     Row(

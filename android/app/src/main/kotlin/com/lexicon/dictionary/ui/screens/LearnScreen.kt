@@ -85,7 +85,7 @@ fun LearnScreen(
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 16.dp),
+        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = FloatingTabBarBottomPadding),
         verticalArrangement = Arrangement.spacedBy(20.dp)
     ) {
         item {

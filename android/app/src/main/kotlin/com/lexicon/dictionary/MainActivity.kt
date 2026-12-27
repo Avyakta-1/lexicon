@@ -1,9 +1,12 @@
 package com.lexicon.dictionary
 
+import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -13,6 +16,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.lexicon.dictionary.data.*
+import com.lexicon.dictionary.model.AppAppearance
 import com.lexicon.dictionary.ui.LexiconApp
 import com.lexicon.dictionary.ui.theme.LexiconColors
 import com.lexicon.dictionary.ui.theme.LexiconTheme
@@ -23,7 +27,6 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
 
         val settingsStore = AppSettings(applicationContext)
         val vocabulary = UserVocabularyStore(applicationContext)
@@ -31,6 +34,22 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val settings by settingsStore.state.collectAsState()
+            val dark = when (settings.appearance) {
+                AppAppearance.SYSTEM -> isSystemInDarkTheme()
+                AppAppearance.LIGHT -> false
+                AppAppearance.DARK -> true
+            }
+
+            // Sync transparent status & gesture bars with active Light / OLED Dark theme
+            SideEffect {
+                val style = if (dark) {
+                    SystemBarStyle.dark(Color.TRANSPARENT)
+                } else {
+                    SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+                }
+                enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+            }
+
             var database by remember { mutableStateOf<DictionaryDatabase?>(null) }
             var errorMessage by remember { mutableStateOf<String?>(null) }
 
@@ -85,7 +104,7 @@ class MainActivity : ComponentActivity() {
                                 Text(
                                     text = "Lexicon",
                                     fontFamily = LexiconColors.headwordFamily(settings.useSerifHeadwords),
-                                    fontSize = 36.sp,
+                                    fontSize = 38.sp,
                                     fontWeight = FontWeight.Normal,
                                     color = MaterialTheme.colorScheme.onBackground
                                 )

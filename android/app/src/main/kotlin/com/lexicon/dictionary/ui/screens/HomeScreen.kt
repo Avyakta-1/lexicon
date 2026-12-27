@@ -77,50 +77,53 @@ fun HomeScreen(
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 16.dp),
+        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = FloatingTabBarBottomPadding),
         verticalArrangement = Arrangement.spacedBy(22.dp)
     ) {
-        // Header
+        // iOS 26 Navigation Header: floating glass Offline badge row + Large Title
         item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.End
+                ) {
+                    OfflineBadge()
+                }
                 Text(
                     text = "Lexicon",
                     style = MaterialTheme.typography.headlineLarge,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onBackground
+                    color = LocalIosPalette.current.label
                 )
-                OfflineBadge()
             }
         }
 
         // Prominent Search Trigger
         item {
+            val palette = LocalIosPalette.current
             Surface(
                 shape = RoundedCornerShape(12.dp),
-                color = MaterialTheme.colorScheme.surface,
-                border = BorderStroke(0.75.dp, MaterialTheme.colorScheme.outlineVariant),
+                color = palette.card,
+                border = BorderStroke(0.6.dp, palette.separator),
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable(onClick = onJumpToSearch)
             ) {
                 Row(
-                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 14.dp),
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 13.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Search,
                         contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        modifier = Modifier.size(20.dp),
+                        tint = palette.secondaryLabel
                     )
                     Text(
                         text = "Search 128,000+ English words",
                         style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = palette.secondaryLabel
                     )
                 }
             }

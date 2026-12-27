@@ -49,60 +49,72 @@ fun SearchScreen(
         searching = false
     }
 
+    val palette = LocalIosPalette.current
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .padding(start = 16.dp, end = 16.dp, top = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text(
             text = "Search",
             style = MaterialTheme.typography.headlineLarge,
             fontWeight = FontWeight.Bold,
+            color = palette.label,
             modifier = Modifier.padding(horizontal = 4.dp)
         )
 
-        OutlinedTextField(
-            value = query,
-            onValueChange = { query = it },
-            modifier = Modifier.fillMaxWidth(),
-            placeholder = {
-                Text(
-                    if (scope == SearchScope.DEFINITIONS) "Search inside definitions…"
-                    else "Word, partial, or meaning…"
-                )
-            },
-            leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
-            trailingIcon = {
-                if (query.isNotEmpty()) {
-                    IconButton(onClick = { query = "" }) {
-                        Icon(Icons.Rounded.Close, contentDescription = "Clear search")
+        // iOS-style soft-filled search bar (no harsh outline box)
+        Surface(
+            shape = RoundedCornerShape(12.dp),
+            color = palette.card,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            TextField(
+                value = query,
+                onValueChange = { query = it },
+                modifier = Modifier.fillMaxWidth(),
+                placeholder = {
+                    Text(
+                        if (scope == SearchScope.DEFINITIONS) "Search inside definitions…"
+                        else "Word, partial, or meaning…",
+                        color = palette.secondaryLabel
+                    )
+                },
+                leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null, tint = palette.secondaryLabel) },
+                trailingIcon = {
+                    if (query.isNotEmpty()) {
+                        IconButton(onClick = { query = "" }) {
+                            Icon(Icons.Rounded.Close, contentDescription = "Clear search", tint = palette.secondaryLabel)
+                        }
                     }
-                }
-            },
-            singleLine = true,
-            shape = RoundedCornerShape(14.dp),
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedContainerColor = MaterialTheme.colorScheme.surface,
-                unfocusedContainerColor = MaterialTheme.colorScheme.surface
+                },
+                singleLine = true,
+                colors = TextFieldDefaults.colors(
+                    focusedContainerColor = palette.card,
+                    unfocusedContainerColor = palette.card,
+                    focusedIndicatorColor = androidx.compose.ui.graphics.Color.Transparent,
+                    unfocusedIndicatorColor = androidx.compose.ui.graphics.Color.Transparent,
+                    disabledIndicatorColor = androidx.compose.ui.graphics.Color.Transparent
+                )
             )
-        )
+        }
 
         if (query.isNotBlank()) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                SearchScope.entries.forEach { item ->
-                    FilterChip(
-                        selected = scope == item,
-                        onClick = { scope = item },
-                        label = { Text(item.label) }
-                    )
-                }
-            }
+            IosSegmentedControl(
+                items = SearchScope.entries,
+                selected = scope,
+                label = { it.label },
+                onSelect = { scope = it }
+            )
         }
 
         val trimmed = query.trim()
         if (trimmed.isEmpty()) {
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(18.dp)) {
+            LazyColumn(
+                verticalArrangement = Arrangement.spacedBy(18.dp),
+                contentPadding = PaddingValues(bottom = FloatingTabBarBottomPadding)
+            ) {
                 if (searchHistory.isNotEmpty()) {
                     item {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -202,7 +214,10 @@ fun SearchScreen(
                 )
             }
         } else {
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            LazyColumn(
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+                contentPadding = PaddingValues(bottom = FloatingTabBarBottomPadding)
+            ) {
                 if (response.suggestions.isNotEmpty()) {
                     item {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
