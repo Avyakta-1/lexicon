@@ -13,11 +13,11 @@ Built with **Swift 6 / SwiftUI** on iOS and **Kotlin / Jetpack Compose** on Andr
 [![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white)](android/README.md)
 [![Kotlin](https://img.shields.io/badge/Kotlin-Compose_M3-7F52FF?style=flat-square&logo=kotlin&logoColor=white)](android/README.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-2C4A6E?style=flat-square)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/Avyakta-1/lexicon-ios?style=flat-square&color=2C4A6E)](https://github.com/Avyakta-1/lexicon-ios/releases/latest)
-[![iOS CI](https://img.shields.io/github/actions/workflow/status/Avyakta-1/lexicon-ios/ci.yml?branch=main&style=flat-square&label=iOS%20CI)](https://github.com/Avyakta-1/lexicon-ios/actions/workflows/ci.yml)
-[![Android CI](https://img.shields.io/github/actions/workflow/status/Avyakta-1/lexicon-ios/android-ci.yml?branch=main&style=flat-square&label=Android%20CI)](https://github.com/Avyakta-1/lexicon-ios/actions/workflows/android-ci.yml)
+[![Release](https://img.shields.io/github/v/release/Avyakta-1/lexicon?style=flat-square&color=2C4A6E)](https://github.com/Avyakta-1/lexicon/releases/latest)
+[![iOS CI](https://img.shields.io/github/actions/workflow/status/Avyakta-1/lexicon/ci.yml?branch=main&style=flat-square&label=iOS%20CI)](https://github.com/Avyakta-1/lexicon/actions/workflows/ci.yml)
+[![Android CI](https://img.shields.io/github/actions/workflow/status/Avyakta-1/lexicon/android-ci.yml?branch=main&style=flat-square&label=Android%20CI)](https://github.com/Avyakta-1/lexicon/actions/workflows/android-ci.yml)
 
-[Download Android APK](https://github.com/Avyakta-1/lexicon-ios/releases/download/v1.0.0/Lexicon-v1.0.0-android.apk) · [Latest Release](https://github.com/Avyakta-1/lexicon-ios/releases/latest) · [Android Docs](android/README.md) · [Architecture](ARCHITECTURE.md) · [Attributions](ATTRIBUTIONS.md) · [Contributing](CONTRIBUTING.md) · [Report a Bug](https://github.com/Avyakta-1/lexicon-ios/issues/new?template=bug_report.yml)
+[Download Android APK](https://github.com/Avyakta-1/lexicon/releases/download/v1.0.0/Lexicon-v1.0.0-android.apk) · [Latest Release](https://github.com/Avyakta-1/lexicon/releases/latest) · [Android Docs](android/README.md) · [Architecture](ARCHITECTURE.md) · [Attributions](ATTRIBUTIONS.md) · [Contributing](CONTRIBUTING.md) · [Report a Bug](https://github.com/Avyakta-1/lexicon/issues/new?template=bug_report.yml)
 
 </div>
 
@@ -27,9 +27,9 @@ Built with **Swift 6 / SwiftUI** on iOS and **Kotlin / Jetpack Compose** on Andr
 
 | Platform | Download | Notes |
 | --- | --- | --- |
-| **Android (8.0+)** | [**Lexicon-v1.0.0-android.apk**](https://github.com/Avyakta-1/lexicon-ios/releases/download/v1.0.0/Lexicon-v1.0.0-android.apk) (~47 MB) | Ready-to-install APK with bundled offline dictionary. No account required. |
-| **iOS (18.0+)** | Build from Xcode (see [iOS Quick Start](#ios-quick-start)) | Requires [`lexicon.sqlite.gz`](https://github.com/Avyakta-1/lexicon-ios/releases/download/v1.0.0/lexicon.sqlite.gz) (~29 MB). |
-| **Dictionary DB** | [**lexicon.sqlite.gz**](https://github.com/Avyakta-1/lexicon-ios/releases/download/v1.0.0/lexicon.sqlite.gz) (~29 MB compressed / ~79 MB raw) | Shared across both iOS and Android apps. |
+| **Android (8.0+)** | [**Lexicon-v1.0.0-android.apk**](https://github.com/Avyakta-1/lexicon/releases/download/v1.0.0/Lexicon-v1.0.0-android.apk) (~47 MB) | Ready-to-install APK with bundled offline dictionary. No account required. |
+| **iOS (18.0+)** | Build from Xcode (see [iOS Quick Start](#ios-quick-start)) | Requires [`lexicon.sqlite.gz`](https://github.com/Avyakta-1/lexicon/releases/download/v1.0.0/lexicon.sqlite.gz) (~29 MB). |
+| **Dictionary DB** | [**lexicon.sqlite.gz**](https://github.com/Avyakta-1/lexicon/releases/download/v1.0.0/lexicon.sqlite.gz) (~29 MB compressed / ~79 MB raw) | Shared across both iOS and Android apps. |
 
 ---
 
@@ -99,16 +99,16 @@ Works on phones running **Android 8.0 Oreo or newer** (~47 MB APK download; extr
 ## Android Quick Start
 
 ### Install Directly (No Computer Needed)
-1. Download [**Lexicon-v1.0.0-android.apk**](https://github.com/Avyakta-1/lexicon-ios/releases/download/v1.0.0/Lexicon-v1.0.0-android.apk) on your Android phone.
+1. Download [**Lexicon-v1.0.0-android.apk**](https://github.com/Avyakta-1/lexicon/releases/download/v1.0.0/Lexicon-v1.0.0-android.apk) on your Android phone.
 2. Tap the downloaded APK and allow **Install unknown apps** if prompted.
 3. Open **Lexicon** — it extracts the bundled dictionary locally on first launch and works 100% offline.
 
 ### Build from Source
 See [android/README.md](android/README.md) for full details:
 ```bash
-git clone https://github.com/Avyakta-1/lexicon-ios.git
-cd lexicon-ios
-curl -fsSL https://github.com/Avyakta-1/lexicon-ios/releases/download/v1.0.0/lexicon.sqlite.gz \
+git clone https://github.com/Avyakta-1/lexicon.git
+cd lexicon
+curl -fsSL https://github.com/Avyakta-1/lexicon/releases/download/v1.0.0/lexicon.sqlite.gz \
   -o android/app/src/main/assets/lexicon.sqlite.bin
 cd android
 ./gradlew testDebugUnitTest assembleDebug
@@ -125,9 +125,9 @@ cd android
 
 ### 1. Clone & download the dictionary database
 ```bash
-git clone https://github.com/Avyakta-1/lexicon-ios.git
-cd lexicon-ios
-curl -fsSL https://github.com/Avyakta-1/lexicon-ios/releases/download/v1.0.0/lexicon.sqlite.gz \
+git clone https://github.com/Avyakta-1/lexicon.git
+cd lexicon
+curl -fsSL https://github.com/Avyakta-1/lexicon/releases/download/v1.0.0/lexicon.sqlite.gz \
   | gunzip > Lexicon/Resources/lexicon.sqlite
 ```
 
@@ -153,7 +153,7 @@ xcodebuild -project Lexicon.xcodeproj -scheme Lexicon \
 ## Project Structure
 
 ```text
-lexicon-ios/
+lexicon/
 ├── Lexicon/              # Native iOS app (Swift 6, SwiftUI, SQLite/FTS5)
 │   ├── App/              # @main entry point & 5-tab RootTabView
 │   ├── Models/           # Sendable domain models (Word, Vocabulary, Learning)

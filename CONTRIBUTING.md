@@ -7,11 +7,11 @@ Thank you for your interest in improving **Lexicon**! Contributions — bug fixe
 1. Fork and clone:
    ```bash
    git clone https://github.com/<your-username>/lexicon-ios.git
-   cd lexicon-ios
+   cd lexicon
    ```
 2. Download the offline dictionary database:
    ```bash
-   curl -fsSL https://github.com/Avyakta-1/lexicon-ios/releases/download/v1.0.0/lexicon.sqlite.gz \
+   curl -fsSL https://github.com/Avyakta-1/lexicon/releases/download/v1.0.0/lexicon.sqlite.gz \
      | gunzip > Lexicon/Resources/lexicon.sqlite
    ```
 3. Open `Lexicon.xcodeproj` in Xcode 16+ (or run `xcodegen generate` after adding/moving Swift files).
@@ -25,7 +25,7 @@ Thank you for your interest in improving **Lexicon**! Contributions — bug fixe
 
 1. Download the compressed dictionary database as `lexicon.sqlite.bin` (`.bin` prevents `aapt2` from stripping `.gz`):
    ```bash
-   curl -fsSL https://github.com/Avyakta-1/lexicon-ios/releases/download/v1.0.0/lexicon.sqlite.gz \
+   curl -fsSL https://github.com/Avyakta-1/lexicon/releases/download/v1.0.0/lexicon.sqlite.gz \
      -o android/app/src/main/assets/lexicon.sqlite.bin
    ```
 2. Run unit tests and assemble the debug APK (requires JDK 17):
@@ -53,4 +53,4 @@ Thank you for your interest in improving **Lexicon**! Contributions — bug fixe
 
 ## Reporting Bugs & Requesting Features
 
-Please use the [GitHub Issue Templates](https://github.com/Avyakta-1/lexicon-ios/issues/new/choose) and specify your platform (iOS/Android), OS version, and steps to reproduce.
+Please use the [GitHub Issue Templates](https://github.com/Avyakta-1/lexicon/issues/new/choose) and specify your platform (iOS/Android), OS version, and steps to reproduce.
