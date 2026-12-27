@@ -4,6 +4,19 @@ All notable changes to **Lexicon** will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] — 2026-12-27 (Android)
+
+### Fixed
+- **Back button navigation:** Added `BackHandler` support and tab history in `LexiconApp.kt` and `LearnScreen.kt`. Pressing Back or using the back gesture now pops `WordDetail`, `Topic`, `Collection`, `Licenses`, or active study sessions (**Flashcards**, **Active Recall**, **Quizzes**), then returns through previously visited tabs to **Home** before exiting the app.
+- **Antivirus false positive ("Suspicious app found" in Avast Mobile Security):** Previously shipped a `debuggable=true` APK signed with the generic `Android Debug` key and an opaque `.bin` asset. Replaced it with:
+  - A proper **signed Release APK** (`debuggable = false`, `versionCode = 2`, `versionName = "1.0.1"`) signed with a persistent 4096-bit RSA release key (`CN=Lexicon Dictionary, O=Avyakta, L=India, C=IN`, SHA-256: `2837fa7174ee18dd320f3da8f595965e8106772a9b6d0445d394ab9d89615754`).
+  - A transparent, standard **`assets/lexicon.sqlite`** database instead of `assets/lexicon.sqlite.bin`, shrinking the APK download from ~47.1 MB to **~40.6 MB**.
+
+### Note
+Users upgrading from the earlier debug-signed APK should uninstall the old copy once before installing the signed release APK. Future releases use the same signing key and will upgrade in place.
+
+---
+
 ## [1.0.0] — 2026-12-27
 
 ### Added — iOS (Swift 6 / SwiftUI)

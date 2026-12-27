@@ -27,7 +27,7 @@ Built with **Swift 6 / SwiftUI** on iOS and **Kotlin / Jetpack Compose** on Andr
 
 | Platform | Download | Notes |
 | --- | --- | --- |
-| **Android (8.0+)** | [**Lexicon-v1.0.0-android.apk**](https://github.com/Avyakta-1/lexicon/releases/download/v1.0.0/Lexicon-v1.0.0-android.apk) (~47 MB) | Ready-to-install APK with bundled offline dictionary. No account required. |
+| **Android (8.0+)** | [**Lexicon-v1.0.0-android.apk**](https://github.com/Avyakta-1/lexicon/releases/download/v1.0.0/Lexicon-v1.0.0-android.apk) (~40.6 MB, `v1.0.1`) | Signed release APK (`debuggable=false`), bundled offline dictionary, zero `INTERNET` permission. |
 | **iOS (18.0+)** | Build from Xcode (see [iOS Quick Start](#ios-quick-start)) | Requires [`lexicon.sqlite.gz`](https://github.com/Avyakta-1/lexicon/releases/download/v1.0.0/lexicon.sqlite.gz) (~29 MB). |
 | **Dictionary DB** | [**lexicon.sqlite.gz**](https://github.com/Avyakta-1/lexicon/releases/download/v1.0.0/lexicon.sqlite.gz) (~29 MB compressed / ~79 MB raw) | Shared across both iOS and Android apps. |
 
@@ -92,7 +92,7 @@ Works on every iPhone supporting **iOS 18 or later** (~85 MB app size):
 - **iPhone SE:** 2nd generation (2020), 3rd generation (2022)
 
 ### Android (Android 8.0+ / API 26+)
-Works on phones running **Android 8.0 Oreo or newer** (~47 MB APK download; extracts `lexicon.sqlite` once on first launch in ~1 second). Features the same floating Liquid Glass tab bar, true OLED Dark Mode, and segmented controls as the iOS version.
+Works on phones running **Android 8.0 Oreo or newer** (~40.6 MB signed release APK; extracts `lexicon.sqlite` once on first launch in ~1 second). Features the same floating Liquid Glass tab bar, true OLED Dark Mode, and segmented controls as the iOS version.
 
 ---
 
@@ -102,6 +102,8 @@ Works on phones running **Android 8.0 Oreo or newer** (~47 MB APK download; extr
 1. Download [**Lexicon-v1.0.0-android.apk**](https://github.com/Avyakta-1/lexicon/releases/download/v1.0.0/Lexicon-v1.0.0-android.apk) on your Android phone.
 2. Tap the downloaded APK and allow **Install unknown apps** if prompted.
 3. Open **Lexicon** — it extracts the bundled dictionary locally on first launch and works 100% offline.
+
+> **Verify APK Integrity:** Signed with V2 certificate `CN=Lexicon Dictionary, O=Avyakta, L=India, C=IN` (SHA-256: `2837fa7174ee18dd320f3da8f595965e8106772a9b6d0445d394ab9d89615754`). If upgrading from an early debug build, uninstall the old app once first. Third-party AV scanners may still flag newly sideloaded APKs outside Google Play despite zero `INTERNET` permission — see [CHANGELOG.md](CHANGELOG.md).
 
 ### Build from Source
 See [android/README.md](android/README.md) for full details:
